@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare homepages · Bad Rebel Souls</title>
+<link rel="icon" href="/logo.jpg">
+<link rel="stylesheet" href="/site.css">
+<script src="/compare.js" defer></script>
+<style>
+body{background:#191816;margin:0;padding:0 clamp(10px,1.5vw,32px) 14px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 6px;gap:10px}
+h1{font-size:clamp(22px,2vw,33px);width:auto;margin:0;text-shadow:none}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vw,27px)}
+h2{font:bold clamp(12px,1vw,17px) Arial,sans-serif;text-transform:none;letter-spacing:0}
+.preview{height:calc(100dvh - 140px);overflow:hidden;border:1px solid #ffffff23;background:#090909;border-radius:5px}
+iframe{transform-origin:0 0;display:block;border:none}
+.caption{margin:0;padding:20px 0 14px}
+.caption a{font-size:13px;color:var(--muted)}
+.caption a:hover{color:white}
+@media(max-width:640px){header .eyebrow{font-size:9px}.caption{gap:3px;flex-direction:column;align-items:flex-start}.caption a{font-size:11px}}
+</style>
+</head>
+<body>
+<header><h1>Compare homepages</h1><span class="eyebrow">Local preview</span></header>
+<main>
+<section><div class="caption"><h2>Performance video</h2><a href="/?design=video" target="_blank" rel="noopener">Open full size ↗</a></div><div class="preview"><iframe title="Performance video homepage" src="/?design=video" allow="autoplay; fullscreen"></iframe></div></section>
+<section><div class="caption"><h2>Sunset artwork</h2><a href="/sunset" target="_blank" rel="noopener">Open full size ↗</a></div><div class="preview"><iframe title="Original sunset homepage" src="/sunset" allow="fullscreen"></iframe></div></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Band Admin · Bad Rebel Souls</title>
+<link rel="icon" href="/logo.jpg">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/admin.css">
+<script defer src="/shared.js"></script>
+<script defer src="/admin.js"></script>
+</head>
+<body class="print">
+<header class="bar">
+  <div class="wrap topline"><a class="brand" href="/" aria-label="Bad Rebel Souls home"></a>
+    <a class="text-link" href="/"><i data-icon="left"></i>Back to site</a></div>
+</header>
+<main class="wrap">
+  <div class="admin-title">
+    <div><p class="eyebrow">Band admin</p><h1>Bookings</h1></div>
+    <div class="row"><button class="btn" id="block"><i data-icon="lock"></i>Block date</button>
+      <button class="btn primary" id="add"><i data-icon="plus"></i>Add booking</button></div>
+  </div>
+  <p class="helper">Local draft · No sign-in required on this Mac. Saving changes won’t send messages.</p>
+  <p class="error" role="alert" id="load-error"></p>
+  <div id="desk" hidden>
+    <div id="stats" aria-label="Filter bookings by status"></div>
+    <div class="workspace">
+      <section class="ledger">
+        <div class="filters">
+          <div class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Search records" placeholder="Search venues, cities, contacts"></div>
+          <select id="filter" aria-label="Filter status"><option value="">All statuses</option></select>
+          <select id="order" aria-label="Sort records"><option value="date">By event date</option><option value="new">Newest first</option></select>
+        </div>
+        <div class="list-title"><h2 id="list-label">All records</h2><button class="text-link" id="clear">Clear filters</button></div>
+        <div id="list"></div>
+      </section>
+      <aside>
+        <div class="month"><button class="square" id="prev" aria-label="Previous month"><i data-icon="prev"></i></button>
+          <h2 id="month"></h2><button class="square" id="next" aria-label="Next month"><i data-icon="next"></i></button></div>
+        <div id="calendar"></div>
+        <div class="key"><span class="request">Inquiry</span><span class="hold">Hold</span><span class="confirmed">Confirmed</span><span class="blocked">Blocked</span></div>
+        <div class="list-title"><button class="text-link" id="today">Today</button><button class="text-link" id="all">All dates</button></div>
+        <p class="helper">Select a day to see its records or add a date. Holds, confirmations and blocks close the day to new inquiries.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+<dialog id="edit" aria-labelledby="edit-title"><div class="sheet">
+  <button class="close" aria-label="Close"><i data-icon="close"></i></button>
+  <p class="eyebrow" id="ref"></p><h2 id="edit-title">Edit booking</h2>
+  <form id="record" method="dialog">
+    <div class="fields">
+      <label>Event date<input type="date" name="day" required></label>
+      <label id="state-field">Status<select name="status"></select></label>
+      <label class="full" id="venue-field"><span>Venue or event name</span><input name="venue" maxlength="100"></label>
+    </div>
+    <div id="booking-fields">
+      <div class="fields">
+        <label class="wide-phone">City and state<input name="city" required maxlength="100"></label>
+        <label class="wide-phone">Event type<select name="kind" required></select></label>
+        <label>Start time<input name="time" type="time"></label>
+        <label>Time zone<select name="zone"></select></label>
+        <label class="full">Street address<input name="street" maxlength="140"></label>
+        <label>Contact name<input name="name" maxlength="90"></label>
+        <label>Budget<input name="budget" maxlength="55"></label>
+        <label class="wide-phone">Email<input type="email" name="email" maxlength="254"></label>
+        <label class="wide-phone">Phone<input type="tel" name="phone" maxlength="40"></label>
+        <label class="full">Event details<textarea name="details" maxlength="2000" rows="2"></textarea></label>
+      </div>
+      <div id="listing" hidden>
+        <label class="check"><input type="checkbox" name="listed">List this show on the homepage</label>
+        <p class="helper">Only the venue, date, time, location and listing link will appear.</p>
+        <label>Official event URL <small>(optional)</small><input name="source" type="url" placeholder="https://" maxlength="500"></label>
+      </div>
+    </div>
+    <label class="notes">Private band notes<textarea name="notes" maxlength="3000" rows="3"></textarea></label>
+    <p class="error" id="edit-error" role="alert"></p>
+    <div class="sheet-actions">
+      <button type="button" id="remove" class="text-link danger">Delete</button>
+      <button type="button" id="cancel" class="text-link">Cancel</button>
+      <button type="submit" class="btn primary" id="save">Save changes</button>
+    </div>
+  </form>
+  <div id="confirm" hidden><p id="confirm-text"></p>
+    <div class="sheet-actions"><button class="text-link" id="keep">Go back</button>
+    <button class="btn primary" id="destroy">Delete record</button></div><p class="error" id="remove-error" role="alert"></p>
+  </div>
+</div></dialog>
+<p class="toast" role="status" hidden></p>
+</body>
+</html>

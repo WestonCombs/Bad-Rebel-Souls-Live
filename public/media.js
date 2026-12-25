@@ -57,6 +57,7 @@ if(heroVideo){
   const sound=$('#performance-sound');
   const status=$('#performance-status');
   const silentPreview=new URLSearchParams(location.search).get('design')==='video';
+  const heroSource=silentPreview?'/hero.mp4':'/mo.mp4';
   $('.performance-controls').hidden=false;
   sound.hidden=silentPreview;
   heroVideo.muted=silentPreview;
@@ -87,7 +88,7 @@ if(heroVideo){
   function playOnGesture(enablingSound=false){
     status.textContent='';
     const request=++playRequest;
-    if(!heroVideo.hasAttribute('src')) heroVideo.src='/hero.mp4';
+    if(!heroVideo.hasAttribute('src')) heroVideo.src=heroSource;
     else if(heroVideo.error) heroVideo.load();
     // Call play in the activation handler so mobile browsers can allow sound.
     heroVideo.play().then(()=>claimAudio(request)).catch(error=>{
@@ -127,11 +128,14 @@ if(heroVideo){
   showPlayback();
   if(!document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     const request=++playRequest;
-    heroVideo.src='/hero.mp4';
+    heroVideo.src=heroSource;
     heroVideo.play().then(()=>claimAudio(request)).catch(error=>{
       if(request!==playRequest) return;
       if(error.name!=='NotAllowedError' || silentPreview){
         if(error.name!=='AbortError' && heroVideo.error) reportError();
+        else if(error.name==='NotAllowedError'){
+          status.textContent='Autoplay was blocked. Press Play to start the performance.';
+        }
         showPlayback();
         return;
       }

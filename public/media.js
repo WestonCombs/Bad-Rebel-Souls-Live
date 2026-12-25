@@ -85,11 +85,15 @@ if(heroVideo){
       announcePlayback();
     }
   }
+  function loadHero(){
+    heroVideo.src=heroSource;
+    if(!silentPreview) heroVideo.currentTime=5;
+  }
   function playOnGesture(enablingSound=false){
     status.textContent='';
     const request=++playRequest;
-    if(!heroVideo.hasAttribute('src')) heroVideo.src=heroSource;
-    else if(heroVideo.error) heroVideo.load();
+    if(!heroVideo.hasAttribute('src')) loadHero();
+    else if(heroVideo.error) loadHero();
     // Call play in the activation handler so mobile browsers can allow sound.
     heroVideo.play().then(()=>claimAudio(request)).catch(error=>{
       if(request!==playRequest) return;

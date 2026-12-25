@@ -6,11 +6,11 @@
 <title>Bad Rebel Souls · Fort Wayne, Indiana</title>
 <meta name="description" content="Bad Rebel Souls, a Fort Wayne, Indiana tribute to Bad Company and the music of Paul Rodgers. Meet the band and watch a performance.">
 <link rel="icon" href="/logo.jpg">
-<link rel="stylesheet" href="/site.css?v=visual-draft">
+<link rel="stylesheet" href="/site.css?v=hero-audio">
 <link rel="stylesheet" href="/visual-draft.css?v=hero-carousel-layout">
 <script src="/shared.js?v=local-audit" defer></script>
 <script src="/art.js" defer></script>
-<script src="/media.js?v=mo-hero-offset-5s" defer></script>
+<script src="/media.js?v=hero-audio" defer></script>
 <script src="/sunset.js" defer></script>
 <script src="/gallery.js?v=local-audit" defer></script>
 <script src="/video-carousel.js?v=local-audit" defer></script>
@@ -37,12 +37,18 @@
   <section class="hero" aria-labelledby="title">
     <canvas class="backdrop" id="scenery" aria-hidden="true"></canvas>
     <div class="performance" aria-hidden="true">
-      <video id="stage" loop playsinline preload="none" poster="/hero-poster.jpg" disablepictureinpicture></video>
+      <video id="stage" loop playsinline preload="none" poster="/mo-poster.jpg" disablepictureinpicture></video>
     </div>
     <div class="performance-controls" hidden>
       <button type="button" id="motion" aria-controls="stage" aria-label="Play performance"><i data-icon="play"></i></button>
       <button type="button" id="performance-sound" aria-controls="stage" aria-label="Mute performance" hidden><i data-icon="volume"></i></button>
       <span id="performance-status" role="status"></span>
+    </div>
+    <audio id="performance-audio" loop preload="none" hidden></audio>
+    <div class="performance-prompt" id="performance-prompt" hidden>
+      <p role="status">The video is taking a while to load. Listen to audio only?</p>
+      <button type="button" id="listen-only">Listen to audio</button>
+      <button type="button" id="keep-video">Keep video</button>
     </div>
     <div class="wrap hero-inner">
       <div class="bill">

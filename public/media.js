@@ -57,46 +57,92 @@ if(heroVideo){
   const sound=$('#performance-sound');
   const status=$('#performance-status');
   const silentPreview=new URLSearchParams(location.search).get('design')==='video';
-  const heroSource=silentPreview?'/hero.mp4':'/mo.mp4#t=5';
+  const audio=$('#performance-audio');
+  const prompt=$('#performance-prompt');
+  const listen=$('#listen-only');
+  const keepVideo=$('#keep-video');
+  const heroSource=silentPreview?'/hero.mp4':'/mo.mp4?v=1080p';
+  if(silentPreview){
+    heroVideo.poster='/hero-poster.jpg';
+    heroVideo.parentElement.classList.add('performance--preview');
+  }
+  let media=heroVideo;
+  let bufferTimer;
+  let declined=false;
+
+  function clearBufferPrompt(){
+    clearTimeout(bufferTimer);
+    bufferTimer=undefined;
+    if(prompt.contains(document.activeElement)) button.focus();
+    prompt.hidden=true;
+  }
+  function watchBuffering(){
+    if(silentPreview || media!==heroVideo || declined || heroVideo.paused ||
+      bufferTimer!==undefined || !prompt.hidden) return;
+    bufferTimer=setTimeout(()=>{
+      bufferTimer=undefined;
+      if(!heroVideo.paused && !document.hidden && heroVideo.readyState<3) prompt.hidden=false;
+    },5000);
+  }
+  listen.onclick=()=>{
+    const offset=heroVideo.currentTime;
+    media=audio;
+    heroVideo.pause();
+    heroVideo.removeAttribute('src');
+    heroVideo.load();
+    button.setAttribute('aria-controls',audio.id);
+    sound.setAttribute('aria-controls',audio.id);
+    clearBufferPrompt();
+    audio.src='/mo-audio.m4a';
+    audio.currentTime=offset;
+    playOnGesture();
+  };
+  keepVideo.onclick=()=>{
+    declined=true;
+    clearBufferPrompt();
+  };
   $('.performance-controls').hidden=false;
   sound.hidden=silentPreview;
   heroVideo.muted=silentPreview;
   let playRequest=0;
 
   function showPlayback(){
-    const playing=!heroVideo.paused && !heroVideo.ended;
+    const playing=!media.paused && !media.ended;
     const label=playing?'Pause performance':'Play performance';
     button.setAttribute('aria-label',label);
     button.innerHTML=icon(playing?'pause':'play');
-    sound.setAttribute('aria-label',heroVideo.muted?'Enable performance sound':'Mute performance');
-    sound.innerHTML=icon(heroVideo.muted?'muted':'volume');
+    sound.setAttribute('aria-label',media.muted?'Enable performance sound':'Mute performance');
+    sound.innerHTML=icon(media.muted?'muted':'volume');
   }
   function stop(){
     playRequest++;
-    heroVideo.pause();
+    clearBufferPrompt();
+    media.pause();
     showPlayback();
   }
   function reportError(){
+    clearBufferPrompt();
     status.textContent='Performance unavailable. Press Play to retry.';
     showPlayback();
   }
   function claimAudio(request){
-    if(request===playRequest && !heroVideo.paused && !heroVideo.muted){
+    if(request===playRequest && !media.paused && !media.muted){
       announcePlayback();
     }
   }
-  function loadHero(){
-    heroVideo.src=heroSource;
+  function loadMedia(){
+    media.src=media===audio?'/mo-audio.m4a':heroSource;
   }
   function playOnGesture(enablingSound=false){
     status.textContent='';
     const request=++playRequest;
-    if(!heroVideo.hasAttribute('src')) loadHero();
-    else if(heroVideo.error) loadHero();
+    if(!media.hasAttribute('src')) loadMedia();
+    else if(media.error) loadMedia();
     // Call play in the activation handler so mobile browsers can allow sound.
-    heroVideo.play().then(()=>claimAudio(request)).catch(error=>{
+    media.play().then(()=>claimAudio(request)).catch(error=>{
       if(request!==playRequest) return;
-      heroVideo.muted=true;
+      clearBufferPrompt();
+      media.muted=true;
       if(error.name==='NotAllowedError'){
         status.textContent=enablingSound
           ? 'Sound was blocked. Try the sound button again.'
@@ -106,21 +152,29 @@ if(heroVideo){
         reportError();
       }
     });
+    watchBuffering();
     showPlayback();
   }
   button.onclick=()=>{
-    if(!heroVideo.paused && !heroVideo.ended) stop();
+    if(!media.paused && !media.ended) stop();
     else playOnGesture();
   };
   sound.onclick=()=>{
     playRequest++;
     status.textContent='';
-    heroVideo.muted=!heroVideo.muted;
-    if(!heroVideo.muted && !heroVideo.paused && !heroVideo.ended) playOnGesture(true);
+    media.muted=!media.muted;
+    if(!media.muted && !media.paused && !media.ended) playOnGesture(true);
     else showPlayback();
   };
-  heroVideo.onplay=heroVideo.onplaying=heroVideo.onpause=heroVideo.onended=heroVideo.onvolumechange=showPlayback;
-  heroVideo.onerror=reportError;
+  for(const player of [heroVideo,audio]){
+    player.onplay=player.onpause=player.onended=player.onvolumechange=()=>{
+      if(player===media) showPlayback();
+    };
+    player.onerror=()=>{if(player===media) reportError()};
+  }
+  heroVideo.onwaiting=watchBuffering;
+  heroVideo.onplaying=clearBufferPrompt;
+  heroVideo.onplay=()=>{showPlayback();watchBuffering()};
   onOtherPlayback(()=>{
     if(!silentPreview) stop();
   });
@@ -131,24 +185,27 @@ if(heroVideo){
   showPlayback();
   if(!document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     const request=++playRequest;
-    loadHero();
-    heroVideo.play().then(()=>claimAudio(request)).catch(error=>{
+    loadMedia();
+    media.play().then(()=>claimAudio(request)).catch(error=>{
       if(request!==playRequest) return;
       if(error.name!=='NotAllowedError' || silentPreview){
-        if(error.name!=='AbortError' && heroVideo.error) reportError();
+        if(error.name!=='AbortError' && media.error) reportError();
         else if(error.name==='NotAllowedError'){
+          clearBufferPrompt();
           status.textContent='Autoplay was blocked. Press Play to start the performance.';
         }
         showPlayback();
         return;
       }
-      heroVideo.muted=true;
-      heroVideo.play().catch(error=>{
+      clearBufferPrompt();
+      media.muted=true;
+      media.play().catch(error=>{
         if(request===playRequest && error.name!=='AbortError'){
-          if(heroVideo.error){
+          if(media.error){
             reportError();
             return;
           }
+          clearBufferPrompt();
           status.textContent='Autoplay was blocked. Press Play to start the performance.';
           showPlayback();
         }

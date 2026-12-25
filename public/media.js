@@ -132,7 +132,7 @@ if(heroVideo){
   showPlayback();
   if(!document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     const request=++playRequest;
-    heroVideo.src=heroSource;
+    loadHero();
     heroVideo.play().then(()=>claimAudio(request)).catch(error=>{
       if(request!==playRequest) return;
       if(error.name!=='NotAllowedError' || silentPreview){

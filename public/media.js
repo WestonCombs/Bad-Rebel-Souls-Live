@@ -57,7 +57,7 @@ if(heroVideo){
   const sound=$('#performance-sound');
   const status=$('#performance-status');
   const silentPreview=new URLSearchParams(location.search).get('design')==='video';
-  const heroSource=silentPreview?'/hero.mp4':'/mo.mp4';
+  const heroSource=silentPreview?'/hero.mp4':'/mo.mp4#t=5';
   $('.performance-controls').hidden=false;
   sound.hidden=silentPreview;
   heroVideo.muted=silentPreview;
@@ -87,7 +87,6 @@ if(heroVideo){
   }
   function loadHero(){
     heroVideo.src=heroSource;
-    if(!silentPreview) heroVideo.currentTime=5;
   }
   function playOnGesture(enablingSound=false){
     status.textContent='';

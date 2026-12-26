@@ -1,0 +1,41 @@
+<dialog id="booking" aria-label="Book the band"><div class="sheet">
+  <button class="close" aria-label="Close"><i data-icon="close"></i></button>
+  <form id="inquiry" method="dialog">
+    <p class="eyebrow" id="progress">Booking inquiry · 1 of 2</p>
+    <h2 id="step-heading" tabindex="-1">Book the band</h2>
+    <div id="event-step">
+      <p class="helper">Tell us about your event. A request leaves the date open until the band places a hold or confirms it.</p>
+      <div class="fields">
+        <label class="wide-phone">Event date<input name="day" type="date" required aria-describedby="date-check"></label>
+        <label class="wide-phone">Event type<select name="kind" required><option value="">Choose type</option></select></label>
+        <p class="full notice" id="date-check" role="status"></p>
+        <label class="wide-phone">Venue or event name<input name="venue" required maxlength="100" placeholder="Venue name or TBD"></label>
+        <label class="wide-phone">City and state<input name="city" required maxlength="100" placeholder="Fort Wayne, IN"></label>
+        <label>Start time <small>(optional)</small><input type="time" name="time"></label>
+        <label>Budget <small>(optional)</small><input name="budget" maxlength="55" placeholder="Amount or range"></label>
+      </div>
+    </div>
+    <div id="contact-step" hidden>
+      <p class="summary" id="recap"></p>
+      <div class="fields">
+        <label class="full">Your name<input name="name" required autocomplete="name" maxlength="90"></label>
+        <label class="wide-phone">Email address<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
+        <label class="wide-phone">Phone <small>(optional)</small><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label class="full">Event details <small>(optional)</small><textarea name="details" maxlength="2000" rows="4" placeholder="Audience size, set length, sound equipment, or other details"></textarea></label>
+      </div>
+    </div>
+    <p class="error" id="failure" role="alert"></p>
+    <div class="sheet-actions">
+      <p class="helper" id="booking-test-notice" hidden>Test preview. Use synthetic details only. Email delivery is disabled here.</p>
+      <button id="previous" type="button" class="text-link" hidden><i data-icon="left"></i>Back</button>
+      <button class="btn primary" id="advance" type="submit">Continue<i data-icon="right"></i></button>
+    </div>
+  </form>
+  <div id="receipt" hidden>
+    <p class="eyebrow" id="reference"></p>
+    <h2 tabindex="-1">Inquiry saved</h2>
+    <p id="saved-event" class="summary"></p>
+    <p class="helper">The band can review your inquiry in Band Admin. The date remains open until a hold or confirmation.</p>
+    <button class="btn primary" id="done"><i data-icon="check"></i>Done</button>
+  </div>
+</div></dialog>

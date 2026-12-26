@@ -1,0 +1,13 @@
+{
+  "name": "brs-scoped-booking-preview",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "dependencies": {
+    "postgres": "3.4.8"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.4.6",
+    "esbuild": "0.28.2"
+  }
+}

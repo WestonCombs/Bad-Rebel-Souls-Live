@@ -1,6 +1,7 @@
 """Smoke test the packaged bridge with all local hosts and a fresh database."""
 
 import json
+from pathlib import Path
 import unittest
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -35,6 +36,21 @@ class BridgeTest(unittest.TestCase):
                 self.assertGreater(int(media.headers['Content-Length']), 0)
             iframe, _ = read('/__booking/?booking')
             self.assertIn('/__booking/site.js', iframe)
+            self.assertIn('href="/__booking/watch"', iframe)
+            with urlopen(base+'/__booking/watch', timeout=4) as response:
+                self.assertEqual(response.status, 200)
+                self.assertEqual(response.geturl(), base+'/watch.html')
+                self.assertIn(b'data-embed="unavailable"', response.read())
+            repo = Path(__file__).resolve().parent.parent
+            for route, asset in (
+                ('logo.jpg', 'public/logo.jpg'), ('cover.jpg', 'public/cover.jpg'),
+                ('hero-poster.jpg', 'hero-poster.jpg'), ('promo-poster.jpg', 'promo-poster.jpg'),
+            ):
+                with self.subTest(route=route):
+                    with urlopen(base+'/__booking/'+route, timeout=4) as response:
+                        self.assertEqual(response.status, 200)
+                        self.assertEqual(response.headers.get_content_type(), 'image/jpeg')
+                        self.assertEqual(response.read(), (repo/asset).read_bytes())
             self.assertIn("'/__booking/api/schedule'", read('/__booking/site.js')[0])
             self.assertFalse(json.loads(read('/__booking/api/schedule')[0])['acceptingInquiries'])
 

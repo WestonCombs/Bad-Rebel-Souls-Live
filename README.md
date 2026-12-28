@@ -1,5 +1,7 @@
 # Bad Rebel Souls local site
 
+For the current Watch and synthetic booking demo on this handoff branch, start with [handoff/README.md](handoff/README.md). The instructions below describe the older local server.
+
 ## Starting a local copy
 
 Extract the entire ZIP into a new, writable folder. Read the included START-HERE.md for the media inventory and handoff instructions. Open a terminal in the folder that contains `server.py`. Use Python 3.10 or newer with SQLite and the IANA time zone database. On macOS or Linux run the command below. On Windows use `py -3 server.py` in an environment with time zone data.

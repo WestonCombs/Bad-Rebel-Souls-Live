@@ -63,6 +63,13 @@ class Bridge(Web):
             return self.send_error(404)
         if path == CLIENT:
             return self.send_bytes(CLIENT_JS.encode(), 'application/javascript; charset=utf-8')
+        if path == BOOKING + '/watch':
+            self.send_response(302)
+            self.send_header('Location', WATCH_PAGE)
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return
         booking = path.startswith(BOOKING + '/')
         watch_asset = path.startswith('/__watch/') and path[len('/__watch'):] in WATCH_ASSETS
         watch = path == WATCH_PAGE

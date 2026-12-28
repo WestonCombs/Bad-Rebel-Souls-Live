@@ -362,11 +362,10 @@ class Web(BaseHTTPRequestHandler):
 
                 return self.respond({'error':'Database unavailable. Please try again.'},503)
 
-        if path in ASSETS and (ROOT/ASSETS[path]).exists():
-
-            file = ROOT/ASSETS[path]
-
-            return self.reply(file.read_bytes(), mimetypes.guess_type(file.name)[0])
+        if path in ASSETS:
+            file = asset_file(ASSETS[path])
+            if file.is_file():
+                return self.reply(file.read_bytes(), mimetypes.guess_type(file.name)[0])
 
         self.send_error(404)
 
